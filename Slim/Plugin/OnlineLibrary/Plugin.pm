@@ -104,6 +104,12 @@ sub initPlugin {
 		Slim::Plugin::OnlineLibrary::AlbumVersions->registerLibrary();
 		Slim::Control::Request::addDispatch(['albumversions', '_albumid'],
 			[0, 1, 0, \&Slim::Plugin::OnlineLibrary::AlbumVersions::versionsQuery]) unless main::SCANNER;
+		unless (main::SCANNER) {
+			Slim::Control::Request::addDispatch(['albumversions', 'match', '_local', '_online'],
+				[0, 0, 0, sub { Slim::Plugin::OnlineLibrary::AlbumVersions::changeMatch($_[0], 0) }]);
+			Slim::Control::Request::addDispatch(['albumversions', 'unmatch', '_online'],
+				[0, 0, 0, sub { Slim::Plugin::OnlineLibrary::AlbumVersions::changeMatch($_[0], 1) }]);
+		}
 	}
 }
 
