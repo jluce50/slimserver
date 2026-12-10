@@ -76,6 +76,9 @@ PLUGIN_ONLINE_LIBRARY_POLL_UPDATES_NOT_AVAILABLE
 	NN	Inga straumeteneste med støtte for dette er tilgjengeleg.
 	SV	Ingen understödd strömningstjänst hittades
 
+PLUGIN_ONLINE_LIBRARY_ALBUM_VERSIONS
+	EN	Music grouped by album version
+
 PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL
 	CA	Música sense duplicats en línia
 	CS	Hudba bez online duplikátů

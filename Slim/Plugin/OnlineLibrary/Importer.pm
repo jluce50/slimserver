@@ -13,6 +13,7 @@ use Digest::MD5 qw(md5_hex);
 use Slim::Utils::Prefs;
 use Slim::Utils::Progress;
 
+use Slim::Plugin::OnlineLibrary::AlbumVersions;
 use Slim::Plugin::OnlineLibrary::Libraries;
 
 my $prefs = preferences('plugin.onlinelibrary');
@@ -219,6 +220,8 @@ sub startScan {
 	));
 
 	foreach my $library (keys %{ Slim::Music::VirtualLibraries->getLibraries() } ) {
+		next if Slim::Music::VirtualLibraries->getLibrary($library)->{id}
+			eq Slim::Plugin::OnlineLibrary::AlbumVersions::LIBRARY_ID;
 		$onlineAlbumsSth->execute($library);
 		while ( my ($onlineId) = $onlineAlbumsSth->fetchrow_array ) {
 			$localAlbumsSth->execute($library, $onlineId);

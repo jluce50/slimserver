@@ -17,6 +17,7 @@ use Slim::Utils::Prefs;
 use Slim::Utils::Strings qw(cstring string);
 use Slim::Utils::Timers;
 
+use Slim::Plugin::OnlineLibrary::AlbumVersions;
 use Slim::Plugin::OnlineLibrary::BrowseArtist;
 use Slim::Plugin::OnlineLibrary::Libraries;
 
@@ -99,6 +100,11 @@ sub initPlugin {
 
 	Slim::Plugin::OnlineLibrary::BrowseArtist->init();
 	Slim::Plugin::OnlineLibrary::Libraries->initLibraries();
+	if (Slim::Utils::OSDetect->getOS()->sqlHelperClass() =~ /SQLite/i) {
+		Slim::Plugin::OnlineLibrary::AlbumVersions->registerLibrary();
+		Slim::Control::Request::addDispatch(['albumversions', '_albumid'],
+			[0, 1, 0, \&Slim::Plugin::OnlineLibrary::AlbumVersions::versionsQuery]) unless main::SCANNER;
+	}
 }
 
 sub postinitPlugin {
